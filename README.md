@@ -1,5 +1,13 @@
 # meccanicAPP
 
+## Perché questo repository è importante per me
+
+I calcolatori sono il contenuto visibile dell’app, ma non sono il motivo principale per cui voglio conservare questo progetto. Nel 2022 mi sono impegnato a imparare la SEO mentre costruivo e pubblicavo il sito: ho sperimentato con indicizzazione, Google Search Console, sitemap, titoli, descrizioni, intestazioni, accessibilità e prestazioni. Era un percorso fatto direttamente, prima che l’IA generativa entrasse nel mio modo di lavorare.
+
+Il risultato che ricordo con più soddisfazione è essere riuscito a far comparire meccanicAPP su Google. Per me questo repository documenta soprattutto quell’esperienza e ciò che ho imparato provandoci. Non è una guida alla SEO moderna e non afferma che il sito sia ancora indicizzato o abbia oggi un particolare posizionamento.
+
+Questa README mantiene le spiegazioni e gli esempi che avevo scritto allora. Le note aggiunte in fondo le affiancano con un riepilogo dello stato attuale del codice e della storia dei commit: l’obiettivo è conservare il mio lavoro originale, non sostituirlo.
+
 ⚙️ Open Source Web App for CNC, which include 5+ Mechanical Calculators and some GCODE generators!
 
 > ⚠️ **THIS IS THE OLD VERSION OF THE APP!**
@@ -37,6 +45,9 @@
     - [4. Generatore di  avanzamento](#4-generatore-di--avanzamento)
     - [5. velocità rotazione](#5-velocità-rotazione)
     - [come funziona?](#come-funziona-1)
+    - [Note aggiornate sul codice](#note-aggiornate-sul-codice)
+    - [Sviluppo e SEO nella cronologia](#sviluppo-e-seo-nella-cronologia)
+    - [Struttura, avvio e limiti](#struttura-avvio-e-limiti)
 
 -----
 -----
@@ -513,3 +524,53 @@ function addLine(Gline, index, gcodeArray) {
 -----
 
 ![](https://visitor-badge.glitch.me/badge?page_id=meccanicAPP)
+
+## Note aggiornate sul codice
+
+Le sezioni precedenti conservano la documentazione e gli esempi originali. Questa sezione distingue quelle descrizioni dal comportamento riscontrabile nei file presenti nel repository.
+
+- Il sito è composto da pagine HTML statiche, CSS e JavaScript vanilla; non c’è un backend applicativo né un `package.json`.
+- Le pagine CNC includono il confronto delle tolleranze foro/albero, la consultazione delle tolleranze `h1`–`h12`, i calcoli G94/G95/G96/G97 e il generatore di G-code per spianatura.
+- La pagina delle tolleranze `h` recupera i valori da un foglio di calcolo tramite GSX2JSON. Quindi questa funzione dipende dal servizio esterno e dalla disponibilità dei dati.
+- La homepage presenta anche calcolatori per volt, ampere e resistenza. La pagina separata `differenza-di-potenziale.html` è incompleta: il relativo JavaScript è commentato.
+- Il generatore di spianatura assembla un programma con mosse `G0` e `G1`, parametri di utensile, passate e uscita in Z. Gli esempi e le funzioni descritti più sopra documentano l’esperimento, non certificano la correttezza per una particolare macchina.
+
+La vecchia README descrive il G-code come personalizzabile e riporta esempi e frammenti di implementazione. Alcuni sono appunti del percorso di sviluppo e possono non corrispondere esattamente all’implementazione corrente: per capire il comportamento effettivo, fa fede il codice in `meccanicapp/src/javascript/page-js/spianatura_gcode/spianatura_gcode.js`.
+
+## Sviluppo e SEO nella cronologia
+
+La cronologia contiene circa 360 commit, molti dei quali sono checkpoint ravvicinati (`test`, `save`, `beta`). Raggruppati per fase, raccontano sia la costruzione dell’app sia gli esperimenti SEO che per me costituiscono il valore storico principale del repository.
+
+| Periodo | Cosa stavo provando o costruendo |
+| --- | --- |
+| **5–10 aprile 2022** | Prime pagine e calcoli JavaScript; pubblicazione su Vercel; primi tentativi SEO, verifica con Google Search Console e sitemap. Nella stessa fase affronto anche problemi di richieste HTTP/HTTPS verso i dati delle tolleranze. |
+| **11–22 aprile 2022** | Calcolo di gioco/interferenza, feedback di errore e successo, interazioni touch, responsive design e interventi su titoli, intestazioni e accessibilità. |
+| **23 aprile–2 maggio 2022** | Sviluppo e correzione del generatore G-code; anteprima, parametri, passate, animazione delle righe, copia del programma. Provo anche Analytics, Tag Manager, immagini WebP e interventi legati a PageSpeed. |
+| **4–19 giugno 2022** | Realizzazione dei calcolatori G94/G95/G96/G97; miglioramenti dell’interfaccia mobile, dei contenuti e dei metadati SEO. Provo inoltre service worker/PWA, API di vibrazione e riorganizzazioni della struttura. |
+| **luglio–settembre 2022** | Pulizia dei log, aggiunta dei calcolatori elettrici, privacy policy e ulteriori prove di documentazione e commenti. |
+| **dicembre 2024** | Ultimi piccoli interventi, soprattutto su script e collegamenti pubblicitari. |
+
+Nel codice si trovano tracce concrete di quel percorso: titoli e descrizioni per le pagine, metadati Open Graph e Twitter, verifica Google, direttive per i crawler, `sitemap.txt`, una pagina 404 personalizzata e cambiamenti fatti in risposta a problemi di accessibilità o prestazioni. Sono esperimenti storici: non sono una checklist SEO aggiornata.
+
+La sitemap presente include ancora un URL storico (`tolleranze.html`) per il quale non c’è una pagina corrispondente nella struttura attuale. Anche un file `manifest.json` è referenziato dalla homepage, ma non è presente tra i file tracciati. Sono esempi del fatto che il repository conserva fasi diverse del progetto e non va letto come una release ripulita e verificata oggi.
+
+## Struttura, avvio e limiti
+
+Il sito si trova nella sottocartella `meccanicapp/`; il README e `privacy.md` sono nella radice del repository. Le cartelle `utilities/deleted/` e `utilities/template_SEO/` conservano vecchie prove, non necessariamente collegate alle pagine attuali.
+
+Per servirlo localmente senza installare dipendenze, dalla radice del repository:
+
+```bash
+cd meccanicapp
+python3 -m http.server 8000
+```
+
+Poi aprire [http://localhost:8000](http://localhost:8000). Un server locale è preferibile all’apertura diretta dei file perché alcune pagine fanno richieste `fetch()` a servizi esterni.
+
+Tra le dipendenze esterne usate in alcune pagine ci sono GSX2JSON per i dati delle tolleranze, Google Fonts, Font Awesome, Highlight.js, GSAP, Google Analytics, script pubblicitari e Codetabs per il conteggio delle righe del repository. La loro presenza o disponibilità può cambiare; la app non ha un servizio proprio che le sostituisca. `tests.js` contiene casi di prova come dati, ma non è configurato un test runner automatico.
+
+**Attenzione al G-code:** i programmi generati sono sperimentali. Prima di usarli su una macchina, verificare unità, coordinate, origine, utensile, velocità, avanzamenti e sintassi con il controllo specifico; simulare il percorso e farlo controllare da una persona competente.
+
+I calcoli e gli esempi non sostituiscono tabelle normative, manuali macchina o verifiche tecniche. La privacy policy in `privacy.md` è un testo generico datato 2022 e non va considerato una descrizione verificata delle pratiche attuali, soprattutto perché alcune pagine caricano servizi di terze parti.
+
+La licenza presente in `meccanicapp/LICENSE` è MIT.
